@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>StarkSpan Quick Quote</title>
+  </head>
+  <body style="font-family:Arial;padding:40px;">
+    <h2>StarkSpan Quick Quote (Demo)</h2>
+
+    Material €/kg: <input id="material" type="number" value="7" /><br/><br/>
+    Gewicht kg: <input id="weight" type="number" value="1" /><br/><br/>
+    Maschinenzeit h: <input id="time" type="number" value="1" /><br/><br/>
+    Menge: <input id="qty" type="number" value="1" /><br/><br/>
+
+    <button onclick="calc()">Preis berechnen</button>
+
+    <pre id="result"></pre>
+
+    <script>
+      async function calc(){
+        const material = Number(document.getElementById("material").value);
+        const weightKg = Number(document.getElementById("weight").value);
+        const machineTimeH = Number(document.getElementById("time").value);
+        const quantity = Number(document.getElementById("qty").value);
+
+        const res = await fetch("https://starkspan-quote-backend1.onrender.com/api/quote", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({material, weightKg, machineTimeH, quantity})
+        });
+
+        const data = await res.json();
+        document.getElementById("result").innerText = JSON.stringify(data,null,2);
+      }
+    </script>
+
+  </body>
+</html>
